@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+/* Smooth scrolling rows and nicer scrollbar for Netflix-like feel */
+* {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .nf-input {
+    @apply w-full rounded-md border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/40 outline-none ring-0 transition focus:border-white/20 focus:bg-white/10;
+  }
+
+  .nf-button {
+    @apply inline-flex items-center justify-center rounded-md bg-netflix-red px-4 py-3 font-semibold text-white shadow-soft transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .nf-link {
+    @apply text-white/80 underline-offset-4 hover:text-white hover:underline;
+  }
+}
+
